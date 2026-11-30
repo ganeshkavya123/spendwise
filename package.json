@@ -1,0 +1,18 @@
+{
+  "name": "spendwise",
+  "private": true,
+  "version": "1.0.0",
+  "description": "SpendWise personal expense and budget tracker",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n api,web -c teal,blue \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix server && npm run build --prefix client",
+    "migrate": "npm run migrate --prefix server",
+    "migrate:rollback": "npm run migrate:rollback --prefix server",
+    "seed": "npm run seed --prefix server",
+    "db:setup": "npm run db:setup --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
